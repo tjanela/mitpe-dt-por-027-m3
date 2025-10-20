@@ -108,6 +108,13 @@ Configure via `LOG_LEVEL` (e.g., `DEBUG`, `INFO`). See `logging_config.py` for d
 - Verify `.env` values are loaded and not `<missing>` in the startup logs.
 - Check network access from your environment if OpenAI calls fail.
 
+### AI Disclosure
+- Models used: the PoC currently calls OpenAI's `gpt-4o-mini` via `OpenAIClient` to generate responses invoked with `!bot <message>`.
+- Prompt engineering: the system prompt and development guidance for this PoC were produced with assistance from:
+ - GPT-5 using the meta-prompting technique (i.e., using one model to craft prompts/instructions for another model).
+ - Cursor to speed up the PoC development using the "Auto" model flag for the agent capability.
+- Data handling: user prompts sent through `!bot` are transmitted to OpenAI's APIs for processing. Avoid sharing sensitive or confidential information. Review OpenAI's data policies before production use.
+
 ### License
 MIT (for PoC/demo purposes).
 
