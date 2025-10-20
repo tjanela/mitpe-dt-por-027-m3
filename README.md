@@ -2,6 +2,23 @@
 
 This small Proof of Concept shows a Discord bot that delegates message processing to a pluggable component. The bot listens for messages and, when invoked via a command, forwards the message content to a delegate which returns a response to send back.
 
+## Strategic Summary (HR PoV, as-is)
+
+This PoC showcases a Discord bot that can answer questions and interact with employees in a simple, on-demand way. For HR, it can act as a first point of contact for FAQs (benefits, vacation, policies), onboarding guidance (first steps, documents), internal campaigns (wellbeing, compliance), reminders (performance review deadlines), and intake/triage of requests (e.g., “open a profile change ticket”). Because the AI is triggered via an explicit command, it reduces noise and preserves control over when the bot engages.
+
+- **Potential gains**
+  - **Efficiency**: reduces repetitive queries to HR, freeing time for strategic work.
+  - **Employee experience**: quick answers in a familiar channel (Discord) improve convenience and engagement.
+  - **Faster learning**: enables rapid testing of tone, language, and real needs before deeper integrations.
+
+- **Limitations as-is**
+  - **External AI dependency**: variable cost and latency.
+  - **No HR system integrations**: cannot perform transactional actions (payroll, ATS, LMS).
+  - **Governance/privacy**: requires clear policies; PoC does not include content filters or retention controls.
+
+- **Recommendation**
+  - Use this PoC to validate top HR use cases (benefits FAQs, onboarding, reminders) and measure impact (deflection rate, response time, satisfaction) before investing in integrations, content governance, and scalable operations.
+
 ### Key Features
 - **Delegate pattern** for message processing via `MessageDelegate`
 - **OpenAI-backed delegate** using `OpenAIClient`
